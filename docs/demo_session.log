@@ -1,0 +1,93 @@
+[CREATE] LogLabel "Дерево объектов Qt: владелец и потомки"
+[CREATE] LogLineEdit
+[CREATE] LogLabel "Статус: окно создано"
+[CREATE] LogPanel "Панель-владелец"
+[CREATE] LogLabel "Панель-владелец"
+[CREATE] LogButton "Статическая кнопка внутри панели"
+[CREATE] LogButton "Перемещаемый виджет (в панели)"
+[CREATE] LogButton "Добавить метку в панель"
+[CREATE] LogButton "Переместить виджет: панель <-> окно"
+[CREATE] LogButton "Удалить панель (deleteLater)"
+[CREATE] LogButton "Демо setParent(nullptr)"
+[CREATE] LogButton "Демо: висячий указатель и QPointer"
+[CREATE] LogButton "Показать дерево объектов"
+[CREATE] LogButton "Восстановить панель"
+[STATUS] "Готово. Все виджеты созданы с родителями. Удаление родителя автоматически удалит детей."
+[CREATE] LogLabel "Динамическая метка 1"
+[TREE] Прямых детей у панели: 5 | прямых детей у окна: 12
+[STATUS] "Добавлена метка \"Динамическая метка 1\". Прямых детей у панели: 5."
+[STATUS] "setParent(this): владелец — главное окно. Панель больше не удалит этот виджет автоматически."
+[SET_PARENT] Новый владелец виджета: "MainWindow"
+[CREATE] LogLabel "Динамическая метка 2"
+[TREE] Прямых детей у панели: 5 | прямых детей у окна: 13
+[STATUS] "Добавлена метка \"Динамическая метка 2\". Прямых детей у панели: 5."
+[STATUS] "setParent(panel): владелец — панель. Теперь виджет будет удалён вместе с панелью."
+[SET_PARENT] Новый владелец виджета: "ownerPanel"
+[STATUS] "Панель будет удалена. Перемещаемый виджет — её ребёнок, поэтому будет уничтожен автоматически."
+[DELETE_LATER] Запрошено удаление панели: "ownerPanel"
+[DESTROY] LogPanel "ownerPanel"
+[DESTROY] LogLabel "Панель-владелец"
+[DESTROY] LogButton "Статическая кнопка внутри панели"
+[DESTROY] LogLabel "Динамическая метка 1"
+[DESTROY] LogLabel "Динамическая метка 2"
+[DESTROY] LogButton "Перемещаемый виджет (в панели)"
+[CREATE] LogPanel "Панель-владелец"
+[CREATE] LogLabel "Панель-владелец"
+[CREATE] LogButton "Статическая кнопка внутри панели"
+[CREATE] LogButton "Перемещаемый виджет (в панели)"
+[STATUS] "Панель создана заново: новые виджеты снова принадлежат панели."
+[CREATE] LogPanel "TempOwner"
+[CREATE] LogLabel "Ребёнок TempOwner"
+[CREATE] LogLabel "Отвязанный ребёнок TempOwner"
+[DEMO] Прямых детей TempOwner до detach: 2
+[DEMO] Прямых детей TempOwner после detach: 1
+[DEMO] parentWidget отвязанной метки: "nullptr"
+[STATUS] "Демо: две метки были детьми TempOwner; вторую отвязали через setParent(nullptr). При удалении TempOwner автоматически удалится только первая, вторую нужно удалить вручную."
+[DESTROY] LogPanel "tempOwnerPanel"
+[DESTROY] LogLabel "Ребёнок TempOwner"
+[DESTROY] LogLabel "Отвязанный ребёнок TempOwner"
+[DEMO] После deleteLater detached.isNull() = true
+[CREATE] LogPanel "DanglingOwner"
+[CREATE] LogLabel "Ребёнок DanglingOwner"
+[DEMO] Удаляем DanglingOwner обычным delete...
+[DESTROY] LogPanel "DanglingOwner"
+[DESTROY] LogLabel "Ребёнок DanglingOwner"
+[DEMO] QPointer обнулился: safeChild.isNull() = true
+[DEMO] Обычный указатель стал висячим (адрес: 0x29d218a59b0 ), разыменовывать его нельзя.
+[STATUS] "После delete родителя QPointer обнулился, а обычный указатель остался висячим. Для детей, которые могут быть удалены родителем, нужно хранить QPointer."
+[OBJECT_TREE] Начало обхода
+MainWindow "MainWindow", детей: 12
+  QVBoxLayout "", детей: 0
+  QLabel "titleLabel", детей: 0
+  QLineEdit "inputEdit", детей: 1
+    QWidgetLineControl "", детей: 0
+  QLabel "statusLabel", детей: 0
+  QPushButton "addButton", детей: 0
+  QPushButton "moveButton", детей: 0
+  QPushButton "deleteButton", детей: 0
+  QPushButton "detachButton", детей: 0
+  QPushButton "danglingButton", детей: 0
+  QPushButton "treeButton", детей: 0
+  QPushButton "restoreButton", детей: 0
+  QFrame "ownerPanel", детей: 4
+    QVBoxLayout "", детей: 0
+    QLabel "panelTitle", детей: 0
+    QPushButton "staticButton", детей: 0
+    QPushButton "movableButton", детей: 0
+[OBJECT_TREE] Конец обхода
+[STATUS] "Дерево объектов выведено в консоль (stdout / Application Output)."
+[DESTROY] MainWindow
+[DESTROY] LogLabel "Дерево объектов Qt: владелец и потомки"
+[DESTROY] LogLineEdit ""
+[DESTROY] LogLabel "Дерево объектов выведено в консоль (stdout / Application Output)."
+[DESTROY] LogButton "Добавить метку в панель"
+[DESTROY] LogButton "Переместить виджет: панель <-> окно"
+[DESTROY] LogButton "Удалить панель (deleteLater)"
+[DESTROY] LogButton "Демо setParent(nullptr)"
+[DESTROY] LogButton "Демо: висячий указатель и QPointer"
+[DESTROY] LogButton "Показать дерево объектов"
+[DESTROY] LogButton "Восстановить панель"
+[DESTROY] LogPanel "ownerPanel"
+[DESTROY] LogLabel "Панель-владелец"
+[DESTROY] LogButton "Статическая кнопка внутри панели"
+[DESTROY] LogButton "Перемещаемый виджет (в панели)"
